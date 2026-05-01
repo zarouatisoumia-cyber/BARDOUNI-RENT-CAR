@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BARDOUNI RENT CAR | Car Rental Casablanca</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    color: #2c3e50;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+header {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 50%, #ffa500 100%);
+    background-attachment: fixed;
+    color: white;
+    padding: 150px 20px;
+    text-align: center;
+    min-height: 450px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 50%);
+    pointer-events: none;
+}
+
+header h1 {
+    font-size: 4em;
+    margin-bottom: 15px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+    animation: slideDown 0.8s ease-out;
+    position: relative;
+    z-index: 1;
+}
+
+header p {
+    font-size: 1.4em;
+    font-weight: 300;
+    letter-spacing: 1px;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.1);
+    animation: slideUp 0.8s ease-out 0.2s both;
+    position: relative;
+    z-index: 1;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+nav {
+    background: linear-gradient(135deg, #1a1f2e 0%, #2c3e50 100%);
+    padding: 15px 20px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    color: white;
+    margin: 0 20px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.95em;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    padding: 10px 18px;
+    border-radius: 6px;
+    position: relative;
+    display: inline-block;
+}
+
+nav a::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff8c00, #ff6b35);
+    transition: width 0.4s ease;
+}
+
+nav a:hover::before {
+    width: 100%;
+}
+
+nav a:hover {
+    background: rgba(255, 107, 53, 0.15);
+    color: #ff8c00;
+    transform: translateY(-3px);
+}
+
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    background: linear-gradient(135deg, #1a252f 0%, #263747 100%);
+    min-width: 220px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    padding: 15px 0;
+    z-index: 1001;
+    border-radius: 10px;
+    top: 100%;
+    left: 0;
+    border-top: 3px solid #ff8c00;
+    animation: dropDown 0.3s ease-out;
+}
+
+@keyframes dropDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dropdown-content a {
+    color: white;
+    padding: 14px 25px;
+    text-decoration: none;
+    display: block;
+    margin: 0;
+    transition: all 0.3s ease;
+    border-radius: 6px;
+    border-left: 4px solid transparent;
+}
+
+.dropdown-content a:hover {
+    background: rgba(255, 107, 53, 0.2);
+    border-left: 4px solid #ff8c00;
+    padding-left: 30px;
+    color: #ff8c00;
+}
+
+.dropdown:hover .dropdown-content {
+    display: block;
+}
+
+section {
+    background: white;
+    margin: 45px auto;
+    padding: 60px 50px;
+    border-radius: 16px;
+    max-width: 1200px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    animation: fadeIn 0.6s ease-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+section h2 {
+    font-size: 2.8em;
+    margin-bottom: 35px;
+    color: #1a1f2e;
+    border-bottom: 4px solid #ff8c00;
+    padding-bottom: 20px;
+    display: inline-block;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+section p {
+    font-size: 1.08em;
+    margin-bottom: 18px;
+    color: #555;
+    line-height: 1.8;
+}
+
+.services, .fleet {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 30px;
+    margin-top: 35px;
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 6px 25px rgba(0,0,0,0.08);
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background: white;
+    border-top: 5px solid #ff8c00;
+    position: relative;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 140, 0, 0.1), transparent);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+}
+
+.card:hover {
+    transform: translateY(-12px) rotateY(2deg);
+    box-shadow: 0 15px 45px rgba(255, 107, 53, 0.25);
+}
+
+.card:hover::before {
+    opacity: 1;
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    filter: brightness(1);
+}
+
+.card:hover img {
+    transform: scale(1.08) rotate(1deg);
+    filter: brightness(1.1);
+}
+
+.card div {
+    padding: 30px;
+}
+
+.card h3 {
+    color: #1a1f2e;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.card p {
+    color: #666;
+    font-size: 0.98em;
+    line-height: 1.7;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+}
+
+table th, table td {
+    padding: 18px;
+    text-align: left;
+    border-bottom: 2px solid #ecf0f1;
+}
+
+table th {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%);
+    color: white;
+    font-weight: 700;
+    font-size: 1.05em;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+
+table td {
+    font-size: 1.05em;
+}
+
+table tr:hover {
+    background: linear-gradient(90deg, rgba(255, 140, 0, 0.05), transparent);
+}
+
+button {
+    padding: 15px 40px;
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%);
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    font-size: 1.05em;
+    font-weight: 700;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    margin-top: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #ff6b35, #ff8c00);
+    transition: left 0.4s ease;
+    z-index: -1;
+}
+
+button:hover::before {
+    left: 0;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(255, 107, 53, 0.4);
+}
+
+button:active {
+    transform: translateY(-2px);
+}
+
+footer {
+    background: linear-gradient(135deg, #1a1f2e 0%, #0f1419 100%);
+    color: white;
+    text-align: center;
+    padding: 50px 20px;
+    margin-top: 50px;
+}
+
+footer p {
+    margin-bottom: 20px;
+    font-size: 1.05em;
+}
+
+footer button {
+    background: linear-gradient(135deg, #ff8c00 0%, #ff6b35 100%);
+    margin: 0;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    backdrop-filter: blur(5px);
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    margin: 5% auto;
+    padding: 45px;
+    max-width: 700px;
+    border-radius: 16px;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    border-top: 5px solid #ff8c00;
+    animation: slideUp 0.4s ease;
+}
+
+.modal-content h2 {
+    color: #1a1f2e;
+    margin-bottom: 25px;
+    font-size: 2em;
+    font-weight: 700;
+}
+
+.modal-content h3 {
+    color: #ff8c00;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+    font-weight: 700;
+}
+
+.close {
+    float: right;
+    font-size: 32px;
+    cursor: pointer;
+    color: #ff8c00;
+    transition: all 0.3s ease;
+    font-weight: 300;
+}
+
+.close:hover {
+    color: #ff6b35;
+    transform: rotate(90deg);
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5em;
+    }
+    
+    header p {
+        font-size: 1.1em;
+    }
+    
+    section {
+        padding: 40px 25px;
+        margin: 30px auto;
+    }
+    
+    section h2 {
+        font-size: 2em;
+    }
+    
+    nav a {
+        margin: 0 10px;
+        font-size: 0.85em;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BARDOUNI RENT CAR</h1>
+<p>Drive Your Ambition – Premium Car Rental Without Driver – Casablanca, Morocco</p>
+</header>
+
+<nav>
+<a href="#about">About</a>
+<div class="dropdown">
+<a href="#services">Services ▼</a>
+<div class="dropdown-content">
+<a href="#services">Short & Long Term Rental</a>
+<a href="#services">Airport Pickup</a>
+<a href="#services">Business Rental</a>
+</div>
+</div>
+<div class="dropdown">
+<a href="#fleet">Fleet ▼</a>
+<div class="dropdown-content">
+<a href="#fleet">Economy Cars</a>
+<a href="#fleet">SUV & Family Cars</a>
+<a href="#fleet">Luxury Vehicles</a>
+</div>
+</div>
+<a href="#info">Legal Info</a>
+<a href="#contact">Contact</a>
+<a href="privacy.html">Privacy Policy</a>
+</nav>
+
+<section id="about">
+<h2>About Us</h2>
+<p>
+<strong>BARDOUNI RENT CAR</strong> is a legally registered car rental company based in
+Casablanca, Morocco. We specialize in <strong>vehicle rental without driver</strong>
+for individuals, tourists, and businesses.
+</p>
+<p>
+Our mission is to provide safe, clean, and reliable vehicles with transparent pricing
+and professional customer service.
+</p>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1549924231-f129b911e442" alt="City car">
+        <div>
+            <h3>Short & Long Term Rental</h3>
+            <p>Flexible rental options: daily, weekly, or monthly with competitive prices.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1605559424843-9e4c228bf1c2" alt="Airport car rental">
+        <div>
+            <h3>Airport Pickup</h3>
+            <p>Vehicle delivery at Casablanca airport on request.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1511919884226-fd3cad34687c" alt="Business rental">
+        <div>
+            <h3>Business Rental</h3>
+            <p>Customized solutions for companies and professionals.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="fleet">
+<h2>Our Fleet</h2>
+<div class="fleet">
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70" alt="Economy car">
+        <div>
+            <h3>Economy Cars</h3>
+            <p>Fuel efficient, perfect for city driving.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1542362567-b07e54358753" alt="SUV">
+        <div>
+            <h3>SUV & Family Cars</h3>
+            <p>Comfort and space for family trips.</p>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://images.unsplash.com/photo-1493238792000-8113da705763" alt="Luxury car">
+        <div>
+            <h3>Luxury Vehicles</h3>
+            <p>Premium cars for special occasions.</p>
+        </div>
+    </div>
+</div>
+</section>
+
+<section id="info">
+<h2>Legal Information</h2>
+<table>
+<tr><th>Company Name</th><td>BARDOUNI RENT CAR</td></tr>
+<tr><th>Legal Form</th><td>SARL</td></tr>
+<tr><th>Activity</th><td>Car rental without driver</td></tr>
+<tr><th>RC Number</th><td>502941</td></tr>
+<tr><th>ICE Number</th><td>002754123000043</td></tr>
+<tr><th>DUNS</th><td>535995951</td></tr>
+<tr><th>Registration Date</th><td>17/05/2021</td></tr>
+<tr><th>Capital</th><td>500,000 MAD</td></tr>
+<tr><th>Address</th><td>C1 N24 BD Forces Auxiliaires, Casablanca</td></tr>
+</table>
+</section>
+
+<section id="contact">
+<h2>Contact Us</h2>
+<p><strong>Address:</strong> C1 N24 BD Forces Auxiliaires, Casablanca</p>
+<button onclick="showMessage()">Request a Quote</button>
+</section>
+
+<footer>
+<p>© 2026 BARDOUNI RENT CAR – All rights reserved</p>
+<button onclick="openPrivacy()">Privacy Policy</button>
+
+</footer>
+
+<!-- Privacy Policy -->
+<div id="privacyModal" class="modal">
+<div class="modal-content">
+<span class="close" onclick="closePrivacy()">&times;</span>
+<h2>Privacy Policy</h2>
+
+<p>
+BARDOUNI RENT CAR respects your privacy and is committed to protecting your personal data.
+</p>
+
+<h3>Information Collected</h3>
+<p>
+Name, phone number, email address, and rental details provided voluntarily.
+</p>
+
+<h3>Use of Data</h3>
+<ul>
+<li>Customer communication</li>
+<li>Rental management</li>
+<li>Service improvement</li>
+</ul>
+
+<h3>Data Protection</h3>
+<p>
+All data is protected and never sold or shared with third parties except when legally required.
+</p>
+
+<p><strong>Last updated:</strong> 2026</p>
+</div>
+</div>
+
+<script>
+function showMessage() {
+    alert("Thank you for contacting BARDOUNI RENT CAR.\nWe will respond as soon as possible.");
+}
+function openPrivacy() {
+    document.getElementById("privacyModal").style.display = "block";
+}
+function closePrivacy() {
+    document.getElementById("privacyModal").style.display = "none";
+}
+window.onclick = function(e) {
+    let m = document.getElementById("privacyModal");
+    if (e.target === m) m.style.display = "none";
+}
+</script>
+
+</body>
+</html>
